@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0 (Minecraft 26.4)
+
+- Ported to Minecraft 26.4.
+- Updated to Fabric Loader 0.20.1, Fabric API 0.169.3+26.4 and Mod Menu 22.0.0-rc.1.
+- Updated to Gradle 9.9.4 and Fabric Loom 1.20.1.
+- The mod now loads on later 26.x releases while the Minecraft API remains compatible.
+- Added `scripts/new_version.py` to prepare the next Minecraft version automatically.
+
 ## 2.1.0 (Minecraft 26.3)
 
 New

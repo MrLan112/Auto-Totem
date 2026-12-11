@@ -25,6 +25,6 @@ Keys: **J** toggles the mod, **B** opens settings. Rebind them in Controls.
 
 ## Requirements
 
-Minecraft 26.3, Fabric Loader, Fabric API. Mod Menu is optional. Client-side only.
+Minecraft 26.4 (and later 26.x releases), Fabric Loader, Fabric API. Mod Menu is optional. Client-side only.
 
 Source code and issues: see the GitHub repository. Licensed under MIT.

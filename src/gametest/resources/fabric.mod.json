@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "autototem-gametest",
+  "version": "1.0.0",
+  "name": "Auto Totem Client Game Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "net.autototem.gametest.AutoTotemClientGameTest"
+    ]
+  },
+  "depends": {
+    "autototem": "*"
+  }
+}

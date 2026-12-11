@@ -5,7 +5,6 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -102,7 +101,7 @@ public class AutoTotemClient implements ClientModInitializer {
     }
 
     /** HUD elements are not hidden automatically, so F1 and open screens are checked by hand. */
-    private static void renderHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    private static void renderHud(GuiGraphicsExtractor graphics) {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null || client.gui.hud.isHidden() || client.gui.screen() != null) {
             return;

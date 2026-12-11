@@ -477,7 +477,7 @@ public class AutoTotemConfigScreen extends Screen {
         row.visible = y >= viewTop && y + row.height <= viewBottom;
 
         for (AbstractWidget widget : row.widgets) {
-            widget.visible = row.visible;
+            widget.setVisible(row.visible);
             widget.setY(y);
         }
 
@@ -620,8 +620,8 @@ public class AutoTotemConfigScreen extends Screen {
      * widgets, so the section boxes and HUD previews end up underneath the buttons.
      */
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractBackground(graphics, mouseX, mouseY, delta);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         int viewTop = VIEW_TOP;
         int viewBottom = this.height - FOOTER_HEIGHT;
@@ -630,6 +630,8 @@ public class AutoTotemConfigScreen extends Screen {
             drawSection(graphics, section, viewTop, viewBottom);
         }
 
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         drawStatsPreview(graphics, mouseX, mouseY);
         drawNotificationPreview(graphics, mouseX, mouseY);
 

@@ -11,7 +11,7 @@ labels: bug
 **Steps to reproduce**
 
 **Versions**
-- Minecraft: 26.3
+- Minecraft: 26.4
 - Mod version:
 - Fabric Loader / Fabric API:
 - Other mods (if relevant):

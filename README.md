@@ -4,10 +4,21 @@
 
 A small client-side Fabric mod that keeps a Totem of Undying in your offhand so you don't have to fumble with the inventory in the middle of a fight.
 
-- Minecraft: **26.3**
+- Minecraft: **26.4** (also works on later 26.x releases while the game API stays compatible)
 - Loader: Fabric (needs Fabric API)
 - Mod Menu: optional, adds a config button
 - Client only, nothing to install on the server
+
+Other Minecraft versions are kept on separate branches:
+
+| Minecraft | Branch |
+| --- | --- |
+| 26.4+ | [`main`](https://github.com/MrLan112/Auto-Totem/tree/main) |
+| 26.3 | [`26.3`](https://github.com/MrLan112/Auto-Totem/tree/26.3) |
+| 26.2 | [`26.2`](https://github.com/MrLan112/Auto-Totem/tree/26.2) |
+| 26.1 | [`26.1`](https://github.com/MrLan112/Auto-Totem/tree/26.1) |
+| 1.21.11 | [`1.21.11`](https://github.com/MrLan112/Auto-Totem/tree/1.21.11) |
+| 1.21.1-1.21.4 | [`1.21.1-1.21.4`](https://github.com/MrLan112/Auto-Totem/tree/1.21.1-1.21.4) |
 
 Download: [Modrinth](https://modrinth.com/mod/autototemmod) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/just-auto-totem) · Chat: [Discord](https://discord.gg/7qzAw5Cckx) · Bugs: [Issues](https://github.com/MrLan112/Auto-Totem/issues)
 
@@ -67,6 +78,18 @@ You need JDK 25.
 On Windows use `gradlew.bat build` or `.\gradlew build`. The jar ends up in `build/libs/`.
 
 To start a dev client: `./gradlew runClient`.
+
+To run the in-game client tests (they start a real client, create a test world and check that totems are equipped in both modes): `./gradlew runClientGameTest`.
+
+### Preparing a new Minecraft version
+
+The jar accepts every 26.x release (`>=26.4 <27`), so it usually keeps working on 26.5 and later without a rebuild. When a new version does need a separate build, run:
+
+```
+python scripts/new_version.py --minecraft 26.5
+```
+
+The script asks Fabric Meta and the Fabric/Terraformers Maven repositories for the current Loader, Fabric API, Mod Menu, Loom and Gradle versions, copies this project to `../AutoTotem-26.5` and updates every version-specific file. Add `--in-place` to migrate the current folder instead.
 
 ## License
 
